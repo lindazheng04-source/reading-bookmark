@@ -1,0 +1,25 @@
+{
+  "name": "斷點書籤 · Reading Bookmark",
+  "short_name": "斷點書籤",
+  "description": "極簡純前端離線閱讀與抄寫斷點書籤，記錄進度、停頓句與搭配筆墨",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F4EF",
+  "theme_color": "#F7F4EF",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

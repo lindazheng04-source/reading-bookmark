@@ -1,0 +1,38 @@
+/* Design Tokens: Warm Off-White Paper & Deep Ink-Green Palette (Zero External CDN) */
+:root {
+  --bg-paper: #F7F4EF;
+  --bg-paper-deep: #EFEAE1;
+  --bg-card: #FCFBF8;
+  --bg-card-hover: #F5F1E9;
+  --bg-subtle: #F1ECE3;
+
+  --accent-green: #354F44;
+  --accent-green-hover: #2A4037;
+  --accent-green-soft: #E9EFEA;
+  --accent-green-border: #C3D0C7;
+
+  --ink-primary: #272624;
+  --ink-secondary: #625E56;
+  --ink-muted: #8E887E;
+  --ink-faint: #B5AEA2;
+
+  --border: #E3DDD2;
+  --border-strong: #CCC4B6;
+  --border-focus: #354F44;
+
+  --accent-brick: #8F5448;
+  --accent-brick-bg: #F6ECEA;
+  --accent-brick-border: #DEC5C0;
+
+  --font-serif: "Songti TC", "PMingLiU", "Noto Serif CJK TC", "STSong", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --container-max: 720px;
+  --ease: 150ms ease;
+}

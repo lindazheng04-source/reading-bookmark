@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F7F4EF">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="斷點書籤">
+  <title>斷點書籤 · 閱讀與抄寫進度</title>
+  <meta name="description" content="極簡純前端離線閱讀與抄寫斷點書籤，記錄進度、停頓處與搭配筆墨">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F7F4EF'/%3E%3Cpath d='M9.5 6h13v20L16 21.2 9.5 26V6z' fill='none' stroke='%23354F44' stroke-width='2' stroke-linejoin='miter'/%3E%3Cpath d='M12.5 11.5h7' stroke='%23354F44' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-lockup">
+          <span class="brand-mark" id="brand-icon" aria-hidden="true"></span>
+          <div class="brand-text">
+            <h1 class="brand-title" id="brand-title">斷點書籤</h1>
+            <p class="brand-subtitle" id="brand-subtitle">READING BOOKMARK · 進度與斷點</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn is-active" data-lang="zh-Hant">繁</button>
+            <button type="button" class="lang-btn" data-lang="zh-Hans">简</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="header-add-btn">
+            <span id="header-add-icon" aria-hidden="true"></span>
+            <span id="header-add-label">新增書籤</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main" id="app-main">
+      <div id="app-content"></div>
+
+      <footer class="app-footer" id="app-footer">
+        <div class="footer-left">
+          <span id="footer-offline-note">零聯網・資料存於本機 localStorage</span>
+          <span id="backup-reminder" class="backup-reminder" aria-live="polite"></span>
+        </div>
+        <div class="footer-controls">
+          <button type="button" class="footer-link" id="export-json-btn">匯出 JSON 備份</button>
+          <button type="button" class="footer-link" id="import-json-btn">匯入 JSON</button>
+          <input type="file" id="import-json-input" accept="application/json,.json" hidden>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal Root -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title" id="modal-sheet"></div>
+  </div>
+
+  <!-- Toast Root -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
