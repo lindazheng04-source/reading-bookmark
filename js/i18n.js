@@ -138,6 +138,7 @@ const MESSAGES = {
     'err.needTitle': '請輸入作品或練習名稱',
     'err.emptyFile': '檔案內容為空。',
     'err.invalidJson': 'JSON 格式不正確，請確認是否為本工具匯出的備份檔。',
+    'err.wrongApp': '這份備份檔屬於「{app}」，請改至對應工具匯入。',
     'err.noValidData': '這不是有效的斷點書籤備份檔。',
     'err.readFailed': '讀取檔案失敗，請再試一次。'
   },
@@ -276,6 +277,7 @@ const MESSAGES = {
     'err.needTitle': '请输入作品或练习名称',
     'err.emptyFile': '文件内容为空。',
     'err.invalidJson': 'JSON 格式不正确，请确认是否为本工具导出的备份文件。',
+    'err.wrongApp': '这份备份文件属于「{app}」，请改至对应工具导入。',
     'err.noValidData': '这不是有效的断点书签备份文件。',
     'err.readFailed': '读取文件失败，请重试。'
   },
@@ -414,6 +416,7 @@ const MESSAGES = {
     'err.needTitle': 'Please enter a title',
     'err.emptyFile': 'File is empty.',
     'err.invalidJson': 'Invalid JSON format.',
+    'err.wrongApp': 'This backup file belongs to "{app}". Please import it in that tool.',
     'err.noValidData': 'Not a valid Reading Bookmark backup file.',
     'err.readFailed': 'Failed to read file.'
   }

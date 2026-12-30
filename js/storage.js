@@ -183,6 +183,15 @@ export function parseAndValidateBackup(jsonText) {
     return { ok: false, error: t('err.noValidData') };
   }
 
+  if (typeof parsed.app === 'string' && parsed.app.trim() && parsed.app.trim() !== 'reading-bookmark') {
+    const appNames = {
+      'ink-ledger': '墨跡帳 (ink-ledger)',
+      'paper-bujo': '紙上收件匣 (paper-bujo)'
+    };
+    const label = appNames[parsed.app.trim()] || parsed.app.trim();
+    return { ok: false, error: t('err.wrongApp', { app: label }) };
+  }
+
   const source = parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
   if (!Array.isArray(source.items) && !Array.isArray(source.finished) && !Array.isArray(source.queue)) {
     return { ok: false, error: t('err.noValidData') };

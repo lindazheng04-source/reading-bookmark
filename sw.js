@@ -1,5 +1,5 @@
 // Offline-first Service Worker for Reading Bookmark
-const CACHE_NAME = 'reading-bookmark-v2';
+const CACHE_NAME = 'reading-bookmark-v3';
 const ASSETS = [
   './',
   './index.html',
