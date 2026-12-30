@@ -1,7 +1,8 @@
 // Constants, Categories, Units, 2D Flat Monochrome Silhouettes, and Sample Data
 
 export const STORAGE_KEY = 'reading_bookmark_v1';
-export const BACKUP_VERSION = 1;
+export const BACKUP_VERSION = 2;
+export const MAX_QUEUE = 3;
 
 export const CATEGORIES = ['jp-reading', 'copybook', 'en-practice', 'other'];
 export const UNITS = ['page', 'episode', 'chapter', 'sentence'];
@@ -92,6 +93,15 @@ export function createSampleData() {
       }
     ],
     finished: [],
+    queue: [
+      {
+        id: 'sample-q-1',
+        title: '《銀河鐵道之夜》節選',
+        category: 'copybook',
+        note: '抄完《小王子》後接續，搭配深藍墨水。',
+        createdAt: now - 3 * day
+      }
+    ],
     lastBackupAt: null
   };
 }

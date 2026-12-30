@@ -25,8 +25,23 @@ const MESSAGES = {
 
     // Summary
     'stat.active': '進行中',
+    'stat.queue': '待抄書目',
     'stat.finished': '已完成封存',
-    'stat.totalItems': '書籤總數',
+
+    // Up-Next Copy Queue (Max 3)
+    'queue.title': '待抄書目',
+    'queue.limitBadge': '{n} / {max} 本',
+    'queue.emptyHint': '最多放 {max} 本下一輪想抄或想讀的書目，避免清單堆積。',
+    'queue.fullHint': '已達上限（最多 {max} 本），將其中一本移至進行中或移除後即可再新增。',
+    'queue.titlePh': '輸入待抄書目名稱…',
+    'queue.notePh': '備註（選填，如預計搭配筆墨）',
+    'queue.btnAdd': '加入待抄',
+    'queue.btnStart': '開始抄寫',
+    'queue.btnRemove': '移除',
+    'queue.toastAdded': '已加入待抄書目：「{title}」',
+    'queue.toastStarted': '已將「{title}」移至進行中書籤',
+    'queue.toastRemoved': '已從待抄書目移除「{title}」',
+    'queue.errFull': '待抄書目最多只能保留 {max} 本。',
 
     // Empty & Filter States
     'empty.title': '目前還沒有任何斷點書籤',
@@ -97,7 +112,7 @@ const MESSAGES = {
 
     // Import Preview & Confirm
     'import.title': '匯入 JSON 備份',
-    'import.summary': '檔案「{file}」包含 {active} 筆進行中書籤、{finished} 筆已完成封存。',
+    'import.summary': '檔案「{file}」包含 {active} 筆進行中書籤、{queue} 本待抄書目、{finished} 筆已完成封存。',
     'import.merge': '合併匯入（保留現有）',
     'import.replace': '覆蓋目前資料',
     'confirm.finishTitle': '標記完成並封存',
@@ -148,8 +163,23 @@ const MESSAGES = {
 
     // Summary
     'stat.active': '进行中',
+    'stat.queue': '待抄书目',
     'stat.finished': '已完成封存',
-    'stat.totalItems': '书签总数',
+
+    // Up-Next Copy Queue (Max 3)
+    'queue.title': '待抄书目',
+    'queue.limitBadge': '{n} / {max} 本',
+    'queue.emptyHint': '最多放 {max} 本下一轮想抄或想读的书目，避免清单堆积。',
+    'queue.fullHint': '已达上限（最多 {max} 本），将其中一本移至进行中或移除后即可再新增。',
+    'queue.titlePh': '输入待抄书目名称…',
+    'queue.notePh': '备注（选填，如预计搭配笔墨）',
+    'queue.btnAdd': '加入待抄',
+    'queue.btnStart': '开始抄写',
+    'queue.btnRemove': '移除',
+    'queue.toastAdded': '已加入待抄书目：「{title}」',
+    'queue.toastStarted': '已将「{title}」移至进行中书签',
+    'queue.toastRemoved': '已从待抄书目移除「{title}」',
+    'queue.errFull': '待抄书目最多只能保留 {max} 本。',
 
     // Empty & Filter States
     'empty.title': '目前还没有任何断点书签',
@@ -220,7 +250,7 @@ const MESSAGES = {
 
     // Import Preview & Confirm
     'import.title': '导入 JSON 备份',
-    'import.summary': '文件「{file}」包含 {active} 条进行中书签、{finished} 条已完成封存。',
+    'import.summary': '文件「{file}」包含 {active} 条进行中书签、{queue} 本待抄书目、{finished} 条已完成封存。',
     'import.merge': '合并导入（保留现有）',
     'import.replace': '覆盖当前数据',
     'confirm.finishTitle': '标记完成并封存',
@@ -271,8 +301,23 @@ const MESSAGES = {
 
     // Summary
     'stat.active': 'In Progress',
+    'stat.queue': 'Up Next',
     'stat.finished': 'Finished',
-    'stat.totalItems': 'Total',
+
+    // Up-Next Copy Queue (Max 3)
+    'queue.title': 'Up Next Queue',
+    'queue.limitBadge': '{n} / {max}',
+    'queue.emptyHint': 'Keep up to {max} next books to copy or read—lightweight and clutter-free.',
+    'queue.fullHint': 'Queue full ({max} max). Start or remove a book to add another.',
+    'queue.titlePh': 'Next book title…',
+    'queue.notePh': 'Short note (optional)',
+    'queue.btnAdd': 'Add',
+    'queue.btnStart': 'Start',
+    'queue.btnRemove': 'Remove',
+    'queue.toastAdded': 'Added "{title}" to Up Next',
+    'queue.toastStarted': 'Moved "{title}" to active bookmarks',
+    'queue.toastRemoved': 'Removed "{title}" from Up Next',
+    'queue.errFull': 'Up Next queue is limited to {max} books.',
 
     // Empty & Filter States
     'empty.title': 'No active bookmarks yet',
@@ -343,7 +388,7 @@ const MESSAGES = {
 
     // Import Preview & Confirm
     'import.title': 'Import JSON Backup',
-    'import.summary': 'File "{file}" contains {active} active bookmarks and {finished} archived items.',
+    'import.summary': 'File "{file}" contains {active} active bookmarks, {queue} up-next books, and {finished} archived items.',
     'import.merge': 'Merge (Keep Existing)',
     'import.replace': 'Replace Current Data',
     'confirm.finishTitle': 'Mark Finished & Archive',

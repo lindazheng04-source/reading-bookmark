@@ -1,5 +1,5 @@
 // Pure Storage & JSON Backup Serialization / Validation Module (Zero DOM dependencies)
-import { BACKUP_VERSION, CATEGORIES, STORAGE_KEY, UNITS } from './constants.js';
+import { BACKUP_VERSION, CATEGORIES, MAX_QUEUE, STORAGE_KEY, UNITS } from './constants.js';
 import { t } from './i18n.js';
 
 const VALID_CATS = new Set(CATEGORIES);
@@ -42,6 +42,7 @@ export function createEmptyState() {
   return {
     items: [],
     finished: [],
+    queue: [],
     lastBackupAt: null,
     updatedAt: null
   };
@@ -98,6 +99,19 @@ function sanitizeBookmark(raw, isFinished = false) {
   return base;
 }
 
+function sanitizeQueueItem(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const title = String(raw.title || '').trim();
+  if (!title) return null;
+  return {
+    id: typeof raw.id === 'string' && raw.id.trim() ? raw.id.trim() : generateId('q'),
+    title: title.slice(0, 180),
+    category: VALID_CATS.has(raw.category) ? raw.category : 'copybook',
+    note: typeof raw.note === 'string' ? raw.note.trim().slice(0, 200) : '',
+    createdAt: Number.isFinite(Number(raw.createdAt)) ? Number(raw.createdAt) : Date.now()
+  };
+}
+
 function normalizeStateObject(obj) {
   if (!obj || typeof obj !== 'object') return createEmptyState();
   const items = Array.isArray(obj.items)
@@ -106,13 +120,16 @@ function normalizeStateObject(obj) {
   const finished = Array.isArray(obj.finished)
     ? obj.finished.map((x) => sanitizeBookmark(x, true)).filter(Boolean)
     : [];
+  const queue = Array.isArray(obj.queue)
+    ? obj.queue.map(sanitizeQueueItem).filter(Boolean).slice(0, MAX_QUEUE)
+    : [];
   const lastBackupAt =
     typeof obj.lastBackupAt === 'string' && !Number.isNaN(Date.parse(obj.lastBackupAt))
       ? new Date(obj.lastBackupAt).toISOString()
       : null;
   const updatedAt = Number.isFinite(Number(obj.updatedAt)) ? Number(obj.updatedAt) : null;
 
-  return { items, finished, lastBackupAt, updatedAt };
+  return { items, finished, queue, lastBackupAt, updatedAt };
 }
 
 export function loadState() {
@@ -129,6 +146,7 @@ export function saveState(state) {
   const payload = {
     items: state.items || [],
     finished: state.finished || [],
+    queue: (state.queue || []).slice(0, MAX_QUEUE),
     lastBackupAt: state.lastBackupAt || null,
     updatedAt: Date.now()
   };
@@ -144,6 +162,7 @@ export function serializeBackup(state) {
     data: {
       items: state.items || [],
       finished: state.finished || [],
+      queue: (state.queue || []).slice(0, MAX_QUEUE),
       lastBackupAt: state.lastBackupAt || null
     }
   };
@@ -165,7 +184,7 @@ export function parseAndValidateBackup(jsonText) {
   }
 
   const source = parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
-  if (!Array.isArray(source.items) && !Array.isArray(source.finished)) {
+  if (!Array.isArray(source.items) && !Array.isArray(source.finished) && !Array.isArray(source.queue)) {
     return { ok: false, error: t('err.noValidData') };
   }
 
@@ -175,6 +194,7 @@ export function parseAndValidateBackup(jsonText) {
     data: normalized,
     summary: {
       activeCount: normalized.items.length,
+      queueCount: normalized.queue.length,
       finishedCount: normalized.finished.length
     }
   };
@@ -200,11 +220,19 @@ export function mergeState(current, incoming) {
     ? (current.lastBackupAt || null)
     : (incoming.lastBackupAt || null);
 
+  const qMap = new Map((current.queue || []).map((q) => [q.id, q]));
+  for (const inc of incoming.queue || []) {
+    if (!qMap.has(inc.id) && qMap.size < MAX_QUEUE) {
+      qMap.set(inc.id, inc);
+    }
+  }
+
   return {
     items: Array.from(itemMap.values()),
     finished: Array.from(finMap.values()).sort(
       (a, b) => Date.parse(b.finishedAt) - Date.parse(a.finishedAt)
     ),
+    queue: Array.from(qMap.values()).slice(0, MAX_QUEUE),
     lastBackupAt: latestBackupAt,
     updatedAt: Date.now()
   };

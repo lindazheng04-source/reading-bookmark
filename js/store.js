@@ -1,5 +1,6 @@
 // Pure Application State Store & Domain Logic (Separated from UI)
-import { CATEGORIES, UNITS, createSampleData } from './constants.js';
+import { CATEGORIES, MAX_QUEUE, UNITS, createSampleData } from './constants.js';
+import { t } from './i18n.js';
 import {
   createEmptyState,
   generateId,
@@ -193,6 +194,69 @@ export function deleteFinished(id) {
   persistAndNotify();
 }
 
+/* ---------- Up-Next Copy Queue (Max 3 Books) ---------- */
+
+export function addQueueItem({ title, category = 'copybook', note = '' }) {
+  const cleanTitle = String(title || '').trim();
+  if (!cleanTitle) return { ok: false, error: t('err.needTitle') };
+  const currentQueue = state.queue || [];
+  if (currentQueue.length >= MAX_QUEUE) {
+    return { ok: false, error: t('queue.errFull', { max: MAX_QUEUE }) };
+  }
+
+  const entry = {
+    id: generateId('q'),
+    title: cleanTitle.slice(0, 180),
+    category: CATEGORIES.includes(category) ? category : 'copybook',
+    note: String(note || '').trim().slice(0, 200),
+    createdAt: Date.now()
+  };
+
+  state = {
+    ...state,
+    queue: [...currentQueue, entry]
+  };
+  persistAndNotify();
+  return { ok: true, item: entry };
+}
+
+export function removeQueueItem(id) {
+  state = {
+    ...state,
+    queue: (state.queue || []).filter((q) => q.id !== id)
+  };
+  persistAndNotify();
+}
+
+export function startQueueItem(id) {
+  const target = (state.queue || []).find((q) => q.id === id);
+  if (!target) return null;
+
+  const now = Date.now();
+  const unit = target.category === 'jp-reading' ? 'episode' : 'page';
+  const activeEntry = {
+    id: generateId('bm'),
+    title: target.title,
+    category: target.category,
+    sourceUrl: '',
+    unit,
+    current: 0,
+    total: null,
+    breakpoint: target.note || '',
+    tools: { pen: '', inkName: '', inkHex: '', paper: '' },
+    createdAt: now,
+    updatedAt: now
+  };
+
+  state = {
+    ...state,
+    queue: (state.queue || []).filter((q) => q.id !== id),
+    items: [activeEntry, ...(state.items || [])]
+  };
+  persistAndNotify();
+  return activeEntry;
+}
+
 /* ---------- Backup Reminder & JSON Export / Import ---------- */
 
 export function recordBackupExported(now = Date.now()) {
@@ -203,7 +267,10 @@ export function recordBackupExported(now = Date.now()) {
 }
 
 export function getBackupReminderStatus(now = Date.now()) {
-  const hasData = (state.items || []).length > 0 || (state.finished || []).length > 0;
+  const hasData =
+    (state.items || []).length > 0 ||
+    (state.finished || []).length > 0 ||
+    (state.queue || []).length > 0;
   const lastBackupAt = state.lastBackupAt || null;
   let daysSince = null;
   if (lastBackupAt) {
@@ -228,6 +295,7 @@ export function importBackupData(incoming, mode = 'replace') {
     state = {
       items: incoming.items || [],
       finished: incoming.finished || [],
+      queue: (incoming.queue || []).slice(0, MAX_QUEUE),
       lastBackupAt: incoming.lastBackupAt || null,
       updatedAt: Date.now()
     };

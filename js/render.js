@@ -1,5 +1,5 @@
 // UI Renderer: Active Bookmarks, Inline Breakpoint Editor, Collapsible Archive, & Footer Reminder
-import { CATEGORIES, ICONS } from './constants.js';
+import { CATEGORIES, ICONS, MAX_QUEUE } from './constants.js';
 import { getCategoryLabel, getUnitLabel, t } from './i18n.js';
 import { calcProgressPercent, getBackupReminderStatus } from './store.js';
 
@@ -214,9 +214,93 @@ export function renderFooterBackup() {
   }
 }
 
+function renderQueueSection(queue) {
+  const isFull = queue.length >= MAX_QUEUE;
+
+  const rowsHtml = queue.length > 0
+    ? `
+      <ol class="queue-list">
+        ${queue
+          .map(
+            (q, idx) => `
+          <li class="queue-item" data-queue-id="${escapeHtml(q.id)}">
+            <span class="queue-index">0${idx + 1}</span>
+            <div class="queue-body">
+              <div class="queue-row-top">
+                <span class="queue-title">${escapeHtml(q.title)}</span>
+                <span class="tag">${escapeHtml(getCategoryLabel(q.category))}</span>
+              </div>
+              ${q.note ? `<p class="queue-note">${escapeHtml(q.note)}</p>` : ''}
+            </div>
+            <div class="queue-actions">
+              <button type="button" class="btn btn-xs btn-outline-green" data-action="start-queue" data-id="${escapeHtml(q.id)}">
+                ${escapeHtml(t('queue.btnStart'))}
+              </button>
+              <button type="button" class="btn btn-xs btn-ghost" data-action="remove-queue" data-id="${escapeHtml(q.id)}" style="color:var(--accent-brick);">
+                ${escapeHtml(t('queue.btnRemove'))}
+              </button>
+            </div>
+          </li>
+        `
+          )
+          .join('')}
+      </ol>
+    `
+    : `<p class="queue-hint">${escapeHtml(t('queue.emptyHint', { max: MAX_QUEUE }))}</p>`;
+
+  const formHtml = isFull
+    ? `<p class="queue-full-note">${escapeHtml(t('queue.fullHint', { max: MAX_QUEUE }))}</p>`
+    : `
+      <form class="queue-form" id="queue-add-form" autocomplete="off">
+        <div class="queue-form-row">
+          <input
+            type="text"
+            name="title"
+            class="input-field"
+            maxlength="180"
+            required
+            placeholder="${escapeHtml(t('queue.titlePh'))}"
+            aria-label="${escapeHtml(t('queue.title'))}"
+          >
+          <select name="category" class="input-field queue-cat-select" aria-label="${escapeHtml(t('modal.catLabel'))}">
+            ${CATEGORIES.map(
+              (c) => `<option value="${c}" ${c === 'copybook' ? 'selected' : ''}>${escapeHtml(getCategoryLabel(c))}</option>`
+            ).join('')}
+          </select>
+        </div>
+        <div class="queue-form-row">
+          <input
+            type="text"
+            name="note"
+            class="input-field"
+            maxlength="200"
+            placeholder="${escapeHtml(t('queue.notePh'))}"
+            aria-label="${escapeHtml(t('queue.notePh'))}"
+          >
+          <button type="submit" class="btn btn-xs btn-primary queue-submit-btn">
+            ${ICONS.plus}
+            <span>${escapeHtml(t('queue.btnAdd'))}</span>
+          </button>
+        </div>
+      </form>
+    `;
+
+  return `
+    <section class="queue-section" aria-label="${escapeHtml(t('queue.title'))}">
+      <div class="queue-header">
+        <h2 class="queue-heading">${ICONS.paper}<span>${escapeHtml(t('queue.title'))}</span></h2>
+        <span class="tag ${isFull ? 'tag-done' : ''}">${escapeHtml(t('queue.limitBadge', { n: queue.length, max: MAX_QUEUE }))}</span>
+      </div>
+      ${rowsHtml}
+      ${formHtml}
+    </section>
+  `;
+}
+
 export function renderMainContent(container, state, ui) {
   const items = state.items || [];
   const finished = state.finished || [];
+  const queue = state.queue || [];
 
   const counts = {};
   for (const item of items) {
@@ -293,17 +377,18 @@ export function renderMainContent(container, state, ui) {
         <span class="summary-value">${items.length}</span>
       </div>
       <div class="summary-cell">
-        <span class="summary-label">${escapeHtml(t('stat.finished'))}</span>
-        <span class="summary-value">${finished.length}</span>
+        <span class="summary-label">${escapeHtml(t('stat.queue'))}</span>
+        <span class="summary-value">${queue.length} / ${MAX_QUEUE}</span>
       </div>
       <div class="summary-cell">
-        <span class="summary-label">${escapeHtml(t('stat.totalItems'))}</span>
-        <span class="summary-value">${items.length + finished.length}</span>
+        <span class="summary-label">${escapeHtml(t('stat.finished'))}</span>
+        <span class="summary-value">${finished.length}</span>
       </div>
     </div>
 
     ${items.length > 0 ? `<div class="filter-pills" role="group">${pillsHtml}</div>` : ''}
     ${listHtml}
+    ${renderQueueSection(queue)}
     ${archiveHtml}
   `;
 

@@ -11,6 +11,7 @@ import {
 import { normalizeHex, parseAndValidateBackup } from './storage.js';
 import {
   addBookmark,
+  addQueueItem,
   archiveBookmark,
   deleteBookmark,
   deleteFinished,
@@ -18,7 +19,9 @@ import {
   getState,
   importBackupData,
   loadSampleDataset,
+  removeQueueItem,
   restoreFinished,
+  startQueueItem,
   stepBookmarkProgress,
   subscribe,
   updateBookmark
@@ -257,7 +260,7 @@ function openImportModal(fileName, parsedResult) {
     </div>
     <div class="modal-body">
       <p style="margin:0;font-size:0.88rem;color:var(--ink-primary);">
-        ${escapeHtml(t('import.summary', { file: fileName, active: parsedResult.summary.activeCount, finished: parsedResult.summary.finishedCount }))}
+        ${escapeHtml(t('import.summary', { file: fileName, active: parsedResult.summary.activeCount, queue: parsedResult.summary.queueCount || 0, finished: parsedResult.summary.finishedCount }))}
       </p>
     </div>
     <div class="modal-footer">
@@ -426,6 +429,15 @@ function initEvents() {
           showToast(t('toast.deleted', { title: item.title }));
         }
       });
+    } else if (action === 'start-queue') {
+      const started = startQueueItem(id);
+      if (started) showToast(t('queue.toastStarted', { title: started.title }));
+    } else if (action === 'remove-queue') {
+      const target = (getState().queue || []).find((q) => q.id === id);
+      if (target) {
+        removeQueueItem(id);
+        showToast(t('queue.toastRemoved', { title: target.title }));
+      }
     } else if (action === 'restore-finished') {
       const restored = restoreFinished(id);
       if (restored) showToast(t('toast.restored', { title: restored.title }));
@@ -446,6 +458,21 @@ function initEvents() {
   });
 
   content.addEventListener('submit', (e) => {
+    const queueForm = e.target.closest('#queue-add-form');
+    if (queueForm) {
+      e.preventDefault();
+      const title = queueForm.elements.title?.value || '';
+      const category = queueForm.elements.category?.value || 'copybook';
+      const note = queueForm.elements.note?.value || '';
+      const res = addQueueItem({ title, category, note });
+      if (!res.ok) {
+        showToast(res.error);
+      } else {
+        showToast(t('queue.toastAdded', { title: res.item.title }));
+      }
+      return;
+    }
+
     const inlineForm = e.target.closest('form[data-action="save-inline"]');
     if (!inlineForm) return;
     e.preventDefault();
