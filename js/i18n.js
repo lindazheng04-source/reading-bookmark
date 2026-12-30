@@ -9,6 +9,10 @@ const MESSAGES = {
     'app.title': '斷點書籤',
     'app.subtitle': 'READING BOOKMARK · 進度與斷點',
     'header.add': '新增書籤',
+    'theme.auto': '自動',
+    'theme.light': '白天',
+    'theme.dark': '黑夜',
+    'theme.toast': '顯示主題：{mode}',
 
     // Categories
     'cat.all': '全部',
@@ -148,6 +152,10 @@ const MESSAGES = {
     'app.title': '断点书签',
     'app.subtitle': 'READING BOOKMARK · 进度与断点',
     'header.add': '新增书签',
+    'theme.auto': '自动',
+    'theme.light': '白天',
+    'theme.dark': '黑夜',
+    'theme.toast': '显示主题：{mode}',
 
     // Categories
     'cat.all': '全部',
@@ -287,6 +295,10 @@ const MESSAGES = {
     'app.title': 'Bookmark',
     'app.subtitle': 'READING & COPY PROGRESS',
     'header.add': 'Add Bookmark',
+    'theme.auto': 'Auto',
+    'theme.light': 'Light',
+    'theme.dark': 'Dark',
+    'theme.toast': 'Theme: {mode}',
 
     // Categories
     'cat.all': 'All',

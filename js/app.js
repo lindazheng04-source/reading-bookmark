@@ -283,6 +283,42 @@ function openImportModal(fileName, parsedResult) {
   });
 }
 
+const THEME_KEY = 'bujo_theme_mode';
+const THEME_MODES = ['auto', 'dark', 'light'];
+const THEME_ICONS = {
+  auto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15v-15z" fill="currentColor" stroke="none"/></svg>',
+  light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>',
+  dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M19 14.5A7.2 7.2 0 0 1 9.5 5a7.2 7.2 0 1 0 9.5 9.5z"/></svg>'
+};
+const themeMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+function getThemeMode() {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    return THEME_MODES.includes(saved) ? saved : 'auto';
+  } catch {
+    return 'auto';
+  }
+}
+
+function applyTheme(mode) {
+  const isDark = mode === 'dark' || (mode === 'auto' && Boolean(themeMq?.matches));
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', isDark ? '#1E1D1B' : '#F7F4EF');
+
+  const btn = document.getElementById('theme-toggle-btn');
+  const iconEl = document.getElementById('theme-btn-icon');
+  const labelEl = document.getElementById('theme-btn-label');
+  const modeLabel = t(`theme.${mode}`);
+  if (iconEl) iconEl.innerHTML = THEME_ICONS[mode] || THEME_ICONS.auto;
+  if (labelEl) labelEl.textContent = modeLabel;
+  if (btn) {
+    btn.setAttribute('data-theme-mode', mode);
+    btn.setAttribute('title', t('theme.toast', { mode: modeLabel }));
+  }
+}
+
 function updateChromeLanguage() {
   const lang = getLanguage();
   document.documentElement.lang = lang;
@@ -298,6 +334,8 @@ function updateChromeLanguage() {
   document.querySelectorAll('[data-lang]').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.lang === lang);
   });
+
+  applyTheme(getThemeMode());
 }
 
 function render() {
@@ -315,6 +353,27 @@ function render() {
 
 function initEvents() {
   document.getElementById('header-add-btn').addEventListener('click', () => openBookmarkModal(null));
+
+  const themeBtn = document.getElementById('theme-toggle-btn');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const cur = getThemeMode();
+      const next = THEME_MODES[(THEME_MODES.indexOf(cur) + 1) % THEME_MODES.length];
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch {
+        // ignore storage errors
+      }
+      applyTheme(next);
+      showToast(t('theme.toast', { mode: t(`theme.${next}`) }), 1600);
+    });
+  }
+
+  if (themeMq && themeMq.addEventListener) {
+    themeMq.addEventListener('change', () => {
+      if (getThemeMode() === 'auto') applyTheme('auto');
+    });
+  }
 
   document.querySelectorAll('[data-lang]').forEach((btn) => {
     btn.addEventListener('click', () => setLanguage(btn.dataset.lang));

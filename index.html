@@ -9,6 +9,17 @@
   <meta name="apple-mobile-web-app-title" content="斷點書籤">
   <title>斷點書籤 · 閱讀與抄寫進度</title>
   <meta name="description" content="極簡純前端離線閱讀與抄寫斷點書籤，記錄進度、停頓處與搭配筆墨">
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem('bujo_theme_mode') || 'auto';
+        var dark = mode === 'dark' || (mode === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#1E1D1B' : '#F7F4EF');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F7F4EF'/%3E%3Cpath d='M9.5 6h13v20L16 21.2 9.5 26V6z' fill='none' stroke='%23354F44' stroke-width='2' stroke-linejoin='miter'/%3E%3Cpath d='M12.5 11.5h7' stroke='%23354F44' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E">
@@ -28,6 +39,10 @@
         </div>
 
         <div class="header-actions">
+          <button type="button" class="theme-btn" id="theme-toggle-btn" aria-label="切換顯示主題">
+            <span class="theme-btn-icon" id="theme-btn-icon" aria-hidden="true"></span>
+            <span class="theme-btn-label" id="theme-btn-label">自動</span>
+          </button>
           <div class="lang-switch" role="group" aria-label="Language">
             <button type="button" class="lang-btn is-active" data-lang="zh-Hant">繁</button>
             <button type="button" class="lang-btn" data-lang="zh-Hans">简</button>

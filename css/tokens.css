@@ -1,17 +1,23 @@
-/* Design Tokens: Warm Off-White Paper & Deep Ink-Green Palette (Zero External CDN) */
-:root {
+/* Design Tokens: Warm Off-White Paper (Light) & Warm Charcoal (Dark) — Zero Pure Black */
+:root,
+[data-theme="light"] {
   --bg-paper: #F7F4EF;
   --bg-paper-deep: #EFEAE1;
-  --bg-card: #FCFBF8;
+  --bg-header-glass: rgba(247, 244, 239, 0.96);
+  --bg-card: #FAF8F4;
   --bg-card-hover: #F5F1E9;
+  --bg-card-complete: #F4F1EA;
   --bg-subtle: #F1ECE3;
+  --bg-backdrop: rgba(39, 38, 36, 0.42);
 
   --accent-green: #354F44;
   --accent-green-hover: #2A4037;
   --accent-green-soft: #E9EFEA;
+  --accent-green-soft-hover: #DCE6DF;
   --accent-green-border: #C3D0C7;
+  --on-accent: #FCFBF8;
 
-  --ink-primary: #272624;
+  --ink-primary: #2C2B29;
   --ink-secondary: #625E56;
   --ink-muted: #8E887E;
   --ink-faint: #B5AEA2;
@@ -19,9 +25,11 @@
   --border: #E3DDD2;
   --border-strong: #CCC4B6;
   --border-focus: #354F44;
+  --swatch-ring: rgba(44, 43, 41, 0.2);
 
   --accent-brick: #8F5448;
   --accent-brick-bg: #F6ECEA;
+  --accent-brick-bg-hover: #EEDBD7;
   --accent-brick-border: #DEC5C0;
 
   --font-serif: "Songti TC", "PMingLiU", "Noto Serif CJK TC", "STSong", Georgia, serif;
@@ -35,4 +43,37 @@
 
   --container-max: 720px;
   --ease: 150ms ease;
+}
+
+[data-theme="dark"] {
+  --bg-paper: #1E1D1B;
+  --bg-paper-deep: #24221F;
+  --bg-header-glass: rgba(30, 29, 27, 0.96);
+  --bg-card: #282623;
+  --bg-card-hover: #302D29;
+  --bg-card-complete: #252320;
+  --bg-subtle: #312E2A;
+  --bg-backdrop: rgba(18, 17, 16, 0.65);
+
+  --accent-green: #6B9080;
+  --accent-green-hover: #7CA392;
+  --accent-green-soft: #24302B;
+  --accent-green-soft-hover: #2C3B34;
+  --accent-green-border: #3E554B;
+  --on-accent: #1E1D1B;
+
+  --ink-primary: #E6E2DC;
+  --ink-secondary: #B5AFA6;
+  --ink-muted: #8E887E;
+  --ink-faint: #6D6860;
+
+  --border: #3A3733;
+  --border-strong: #4E4A44;
+  --border-focus: #6B9080;
+  --swatch-ring: rgba(230, 226, 220, 0.22);
+
+  --accent-brick: #C98276;
+  --accent-brick-bg: #312422;
+  --accent-brick-bg-hover: #3D2D2A;
+  --accent-brick-border: #5A3E39;
 }
